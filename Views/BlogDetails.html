@@ -447,6 +447,21 @@
         siteBase: <?= json_encode(
             rtrim(ltSiteUrl(), '/') . '/',
             JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        ) ?>,
+
+        backendBaseUrl: <?= json_encode(
+            ApiTokenDetails::backEndBaseUrl(),
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        ) ?>,
+
+        siteHostAddress: <?= json_encode(
+            ltSiteHostAddress(),
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+        ) ?>,
+
+        tokenName: <?= json_encode(
+            ApiTokenDetails::tokenName(),
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
         ) ?>
     };
 </script>
