@@ -13,9 +13,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:31:22",
         "themeLayout": "Default.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179250192312682",
@@ -31,9 +36,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:31:22",
         "themeLayout": "Default.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179255962475073",
@@ -49,9 +59,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:31:22",
         "themeLayout": "Default.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179258491756285",
@@ -67,9 +82,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:46:32",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259524053321",
@@ -85,9 +105,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:48:46",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259577220648",
@@ -103,9 +128,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:49:23",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259599039379",
@@ -121,9 +151,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:49:30",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259610254467",
@@ -139,9 +174,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:49:39",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259622999143",
@@ -157,9 +197,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:49:57",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259635022267",
@@ -175,9 +220,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:49:48",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259692725065",
@@ -193,9 +243,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:58:58",
         "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266085363827",
@@ -211,9 +266,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:51:01",
         "themeLayout": "Auth.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266504524423",
@@ -229,9 +289,14 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
+        "updatedAt": "2026-11-26 06:31:22",
         "themeLayout": "Default.html",
-        "themeLayoutPackage": "ThemeStory"
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179317927987769",
@@ -247,8 +312,13 @@
         "routeResponse": null,
         "routeUpdateStatus": 0,
         "apiToAllowRouters": null,
+        "createdFrom": "lifepage",
         "description": null,
-        "themeLayout": "Dashboard.html",
-        "themeLayoutPackage": "ThemeStory"
+        "updatedAt": "2026-11-26 06:31:22",
+        "themeLayout": "Default.html",
+        "themeLayoutPackage": "ThemeStory",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     }
 ]

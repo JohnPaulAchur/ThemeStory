@@ -9,7 +9,35 @@
     }
 
     const API_BASE = config.siteBase.replace(/\/+$/, "") + "/";
-    const PROFILE_URL = API_BASE + "blogs/user/";
+const PROFILE_URL = API_BASE + "blogs/user/";
+
+// --------------------------------------------------
+// IMAGE URL HANDLING
+// --------------------------------------------------
+
+function resolveImageUrl(imagePath) {
+    if (!imagePath) return "";
+
+    const image = String(imagePath).trim();
+
+    if (!image) return "";
+
+    // Keep absolute URLs unchanged
+    if (/^(https?:\/\/|data:|blob:)/i.test(image)) {
+        return image;
+    }
+
+    // Handle protocol-relative URLs
+    if (image.startsWith("//")) {
+        return window.location.protocol + image;
+    }
+
+    // Resolve relative paths against the site base
+    return new URL(
+        image.replace(/^\/+/, ""),
+        API_BASE
+    ).href;
+}
 
     const $profileName = $("[data-current-user-name]");
     const $profileAvatar = $("[data-current-user-avatar]");
@@ -78,7 +106,8 @@
 
     function renderAvatar(user, displayName) {
         const initials = getInitials(displayName);
-        const avatarUrl = user.avatar?.trim() || "";
+        // const avatarUrl = user.avatar?.trim() || "";
+        const avatarUrl = resolveImageUrl(user.avatar);
 
         // Remove any previously rendered avatar.
         $("[data-current-user-initials]").remove();
@@ -140,7 +169,10 @@
         }
 
         $.ajax({
-            url: PROFILE_URL + encodeURIComponent(userId) + "/record",
+            url: PROFILE_URL + 
+            // encodeURIComponent(userId) + 
+            "record",
+            // "/record",
             method: "GET",
             dataType: "json",
             headers: {

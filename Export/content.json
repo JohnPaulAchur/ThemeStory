@@ -17,7 +17,11 @@
         "sortOrder": 8,
         "description": "header component",
         "themeResourceType": "Component",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242141820140",
@@ -37,7 +41,11 @@
         "sortOrder": 16,
         "description": "Default layout",
         "themeResourceType": "Layout",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242157790061",
@@ -57,7 +65,11 @@
         "sortOrder": 24,
         "description": "about page",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-26 06:41:37",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179242512681693",
@@ -77,7 +89,11 @@
         "sortOrder": 32,
         "description": "About.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179244168830558",
@@ -97,7 +113,11 @@
         "sortOrder": 40,
         "description": "about-blog.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179248804742827",
@@ -117,7 +137,11 @@
         "sortOrder": 48,
         "description": "footer",
         "themeResourceType": "Component",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179248813469076",
@@ -137,7 +161,11 @@
         "sortOrder": 56,
         "description": "site-shell.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179248837490975",
@@ -157,7 +185,11 @@
         "sortOrder": 64,
         "description": "Header.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179250192393797",
@@ -177,7 +209,11 @@
         "sortOrder": 72,
         "description": "Homepage Landing",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-26 06:41:38",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179250223722776",
@@ -197,7 +233,11 @@
         "sortOrder": 80,
         "description": "Home.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179251319274795",
@@ -217,7 +257,11 @@
         "sortOrder": 88,
         "description": "BlogHome.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179251855118114",
@@ -237,7 +281,11 @@
         "sortOrder": 96,
         "description": "1.jpg",
         "themeResourceType": "Asset",
-        "additionalPath": "\/images"
+        "additionalPath": "\/images",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179255962462650",
@@ -257,7 +305,11 @@
         "sortOrder": 104,
         "description": "BlogDetails.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-26 06:41:42",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179256241592354",
@@ -277,7 +329,11 @@
         "sortOrder": 112,
         "description": "BlogDetails.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179258479083785",
@@ -297,7 +353,11 @@
         "sortOrder": 120,
         "description": "Dashboard.html",
         "themeResourceType": "Layout",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179258491747894",
@@ -317,7 +377,11 @@
         "sortOrder": 128,
         "description": "Dashboard Page",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179258500521787",
@@ -337,7 +401,11 @@
         "sortOrder": 136,
         "description": "dashboard.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179258505368856",
@@ -357,7 +425,11 @@
         "sortOrder": 144,
         "description": "Dashboard.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259524082067",
@@ -377,7 +449,11 @@
         "sortOrder": 152,
         "description": "ManagePost.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259577296480",
@@ -397,7 +473,11 @@
         "sortOrder": 160,
         "description": "ManageCategory.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259599084091",
@@ -417,7 +497,11 @@
         "sortOrder": 168,
         "description": "ManageTags.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259610240195",
@@ -437,7 +521,11 @@
         "sortOrder": 176,
         "description": "ManageComments.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259622921960",
@@ -457,7 +545,11 @@
         "sortOrder": 184,
         "description": "ManageReports.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259635062465",
@@ -477,7 +569,11 @@
         "sortOrder": 192,
         "description": "ManagePages.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179259692769931",
@@ -497,7 +593,11 @@
         "sortOrder": 200,
         "description": "UserProfile.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179261344998193",
@@ -517,7 +617,11 @@
         "sortOrder": 208,
         "description": "auth layout",
         "themeResourceType": "Layout",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266085375693",
@@ -537,7 +641,11 @@
         "sortOrder": 216,
         "description": "AuthPage",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266504452955",
@@ -557,7 +665,11 @@
         "sortOrder": 224,
         "description": "contact Us",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-26 06:41:13",
+        "c81e728d9d4c2f": 1,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266553635030",
@@ -577,7 +689,11 @@
         "sortOrder": 232,
         "description": "contact.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266566487657",
@@ -597,7 +713,11 @@
         "sortOrder": 240,
         "description": "ContactUs.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179266690880640",
@@ -617,7 +737,11 @@
         "sortOrder": 248,
         "description": "Footer.css",
         "themeResourceType": "Asset",
-        "additionalPath": "\/css"
+        "additionalPath": "\/css",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179270335888293",
@@ -637,7 +761,11 @@
         "sortOrder": 256,
         "description": "categories.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179270499869682",
@@ -657,7 +785,11 @@
         "sortOrder": 264,
         "description": "tags js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179270611086026",
@@ -677,7 +809,11 @@
         "sortOrder": 272,
         "description": "comments js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179313883193345",
@@ -697,7 +833,11 @@
         "sortOrder": 280,
         "description": "UserProfile.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179317810529661",
@@ -717,7 +857,11 @@
         "sortOrder": 288,
         "description": "DashboardProfile.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179317927918747",
@@ -737,7 +881,11 @@
         "sortOrder": 296,
         "description": "ResetPassword.html",
         "themeResourceType": "View",
-        "additionalPath": "\/"
+        "additionalPath": "\/",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 1,
+        "ri3wqzb4sc1v": 0
     },
     {
         "ltId": "179317936411182",
@@ -757,6 +905,10 @@
         "sortOrder": 304,
         "description": "ResetPassword.js",
         "themeResourceType": "Asset",
-        "additionalPath": "\/js"
+        "additionalPath": "\/js",
+        "updatedAt": "2026-11-25 19:27:35",
+        "c81e728d9d4c2f": 0,
+        "accbc87e4b5ce2": 0,
+        "ri3wqzb4sc1v": 0
     }
 ]

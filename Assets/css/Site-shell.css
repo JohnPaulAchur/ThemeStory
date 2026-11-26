@@ -1292,3 +1292,805 @@ html[data-story-theme="dark"] .story-notification-button::after {
     color: inherit;
     text-decoration: none;
 }
+
+
+
+
+/* =========================================================
+   THEMESTORY — PUBLIC WEBSITE DYNAMIC NAVIGATION
+   LifeTech OCMS menus
+========================================================= */
+
+.story-header .story-site-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0 20px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--story-border, #E8EEE9) transparent;
+}
+
+/* Main menu list */
+.story-header .ts-site-nav-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: nowrap;
+
+    width: max-content;
+    min-width: max-content;
+
+    gap: 4px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* Menu item */
+.story-header .ts-site-nav-item {
+    position: relative;
+    flex: 0 0 auto;
+    list-style: none;
+}
+
+/* Links and dropdown triggers */
+.story-header .ts-site-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    min-height: 40px;
+    padding: 9px 12px;
+
+    border: 0;
+    border-radius: 9px;
+
+    color: var(--story-muted, #6B7280);
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease,
+        background .2s ease;
+}
+
+.story-header .ts-site-nav-link:hover,
+.story-header .ts-site-nav-item:focus-within > .ts-site-nav-link {
+    color: var(--story-accent, #884FBA);
+    background: var(--story-accent-soft, #F4ECFA);
+}
+
+/* Dropdown indicator */
+.story-header
+.ts-site-nav-item.has-children
+> .ts-site-nav-link::after {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    margin-left: 3px;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: translateY(-2px) rotate(45deg);
+
+    transition: transform .2s ease;
+}
+
+/* Rotate indicator when dropdown is open */
+.story-header
+.ts-site-nav-item.has-children:hover
+> .ts-site-nav-link::after,
+.story-header
+.ts-site-nav-item.has-children:focus-within
+> .ts-site-nav-link::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+/* =========================================================
+   DROPDOWN MENUS
+========================================================= */
+
+.story-header
+.ts-site-nav-item
+> .ts-site-nav-list {
+    position: absolute;
+
+    top: calc(100% + 7px);
+    left: 0;
+
+    z-index: 500;
+
+    display: block;
+
+    min-width: 210px;
+    max-width: 280px;
+
+    max-height: 70vh;
+
+    margin: 0;
+    padding: 7px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    list-style: none;
+
+    background: var(--story-surface, #FFFFFF);
+    border: 1px solid var(--story-border, #E8EEE9);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 32px rgba(20, 30, 25, .12);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(7px);
+
+    transition:
+        opacity .18s ease,
+        transform .18s ease,
+        visibility .18s ease;
+}
+
+/* Reveal dropdown */
+.story-header
+.ts-site-nav-item:hover
+> .ts-site-nav-list,
+.story-header
+.ts-site-nav-item:focus-within
+> .ts-site-nav-list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+/* Dropdown links */
+.story-header
+.ts-site-nav-item
+> .ts-site-nav-list
+.ts-site-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    width: 100%;
+    min-height: 38px;
+
+    padding: 9px 11px;
+
+    border-radius: 8px;
+
+    font-size: 11px;
+
+    white-space: normal;
+}
+
+/* Nested dropdown */
+.story-header
+.ts-site-nav-item
+> .ts-site-nav-list
+.ts-site-nav-item
+> .ts-site-nav-list {
+    top: 0;
+    left: calc(100% + 5px);
+}
+
+/* =========================================================
+   LARGE SCREEN NAVIGATION OVERFLOW
+========================================================= */
+
+@media (min-width: 1001px) {
+
+    .story-header .story-header__inner {
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .story-header .story-site-navigation {
+        flex: 1 1 0%;
+        width: 0;
+
+        min-width: 0;
+        max-width: 100%;
+
+        margin: 0 16px;
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .story-header .ts-site-nav-list {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+    }
+
+    .story-header .ts-site-nav-item {
+        flex: 0 0 auto;
+    }
+
+}
+
+/* =========================================================
+   FLOATING DROPDOWN SUPPORT
+   Required if header.js moves dropdowns to document.body
+========================================================= */
+
+@media (min-width: 1001px) {
+
+    .ts-site-nav-list.ts-floating-dropdown {
+        position: fixed !important;
+        display: block !important;
+
+        width: max-content;
+        min-width: 210px;
+        max-width: 280px;
+
+        max-height: 70vh;
+
+        margin: 0 !important;
+        padding: 7px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        list-style: none;
+
+        background: #FFFFFF;
+        border: 1px solid #E8EEE9;
+        border-radius: 12px;
+
+        box-shadow: 0 12px 32px rgba(20, 30, 25, .12);
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+
+        transform: none !important;
+
+        z-index: 99999 !important;
+    }
+
+    .ts-site-nav-list.ts-floating-dropdown
+    .ts-site-nav-item {
+        position: relative;
+        display: block;
+        width: 100%;
+    }
+
+    .ts-site-nav-list.ts-floating-dropdown
+    .ts-site-nav-link {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        min-height: 37px;
+
+        padding: 9px 11px;
+
+        border-radius: 9px;
+
+        color: #6B7280;
+
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 500;
+
+        text-decoration: none;
+        white-space: normal;
+
+        transition:
+            color .18s ease,
+            background .18s ease;
+    }
+
+    .ts-site-nav-list.ts-floating-dropdown
+    .ts-site-nav-link:hover,
+    .ts-site-nav-list.ts-floating-dropdown
+    .ts-site-nav-item:focus-within
+    > .ts-site-nav-link {
+        color: #884FBA;
+        background: #F4ECFA;
+    }
+
+    /* Nested floating dropdown */
+    .ts-site-nav-list.ts-floating-dropdown
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        position: absolute;
+
+        top: 0;
+        left: calc(100% + 5px);
+
+        z-index: 100000;
+
+        min-width: 210px;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .story-header .story-header__inner {
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .story-header .story-site-navigation {
+        order: 3;
+
+        flex: 1 0 100%;
+        width: 100%;
+
+        min-width: 0;
+
+        justify-content: flex-start;
+
+        margin: 0;
+
+        padding: 5px 0;
+
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    .story-header .ts-site-nav-list {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+    }
+
+    .story-header .ts-site-nav-item {
+        position: relative;
+    }
+
+    .story-header
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        position: absolute;
+
+        top: calc(100% + 5px);
+        left: 0;
+
+        right: auto;
+
+        z-index: 999;
+
+        min-width: 210px;
+
+        margin: 0;
+        padding: 7px;
+
+        background: var(--story-surface, #FFFFFF);
+        border: 1px solid var(--story-border, #E8EEE9);
+        border-radius: 12px;
+
+        box-shadow: 0 12px 30px rgba(20, 30, 25, .14);
+    }
+
+    /* Nested menu */
+    .story-header
+    .ts-site-nav-item
+    > .ts-site-nav-list
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        top: 0;
+        left: calc(100% + 5px);
+    }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .story-header .story-header__inner {
+        row-gap: 5px;
+    }
+
+    .story-header .story-site-navigation {
+        padding: 5px 0;
+    }
+
+    .story-header .ts-site-nav-link {
+        min-height: 35px;
+        padding: 7px 10px;
+
+        font-size: 11px;
+    }
+
+    .story-header
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        min-width: 190px;
+        max-width: calc(100vw - 30px);
+
+        padding: 6px;
+
+        border-radius: 10px;
+    }
+
+    .story-header
+    .ts-site-nav-item
+    > .ts-site-nav-list
+    .ts-site-nav-link {
+        min-height: 38px;
+        padding: 9px 10px;
+
+        font-size: 10px;
+    }
+
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+html[data-story-theme="dark"]
+.story-header
+.ts-site-nav-link {
+    color: var(--story-muted, #A2B0A8);
+}
+
+html[data-story-theme="dark"]
+.story-header
+.ts-site-nav-link:hover,
+html[data-story-theme="dark"]
+.story-header
+.ts-site-nav-item:focus-within
+> .ts-site-nav-link {
+    color: #B998E0;
+    background: #30243D;
+}
+
+html[data-story-theme="dark"]
+.story-header
+.ts-site-nav-item
+> .ts-site-nav-list {
+    background: var(--story-surface, #1D2421);
+    border-color: var(--story-border, #303B35);
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+
+html[data-story-theme="dark"]
+.ts-site-nav-list.ts-floating-dropdown {
+    background: #1D2421;
+    border-color: #303B35;
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+
+html[data-story-theme="dark"]
+.ts-site-nav-list.ts-floating-dropdown
+.ts-site-nav-link {
+    color: #A2B0A8;
+}
+
+html[data-story-theme="dark"]
+.ts-site-nav-list.ts-floating-dropdown
+.ts-site-nav-link:hover,
+html[data-story-theme="dark"]
+.ts-site-nav-list.ts-floating-dropdown
+.ts-site-nav-item:focus-within
+> .ts-site-nav-link {
+    color: #B998E0;
+    background: #30243D;
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-header .ts-site-nav-link,
+    .story-header .ts-site-nav-item > .ts-site-nav-list {
+        transition: none;
+    }
+
+}
+
+/* =========================================================
+   THEMESTORY — MOBILE DYNAMIC NAVIGATION
+   Hamburger menu
+========================================================= */
+
+/* Hidden on desktop */
+.story-mobile-menu-toggle {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    padding: 0;
+
+    border: 1px solid var(--story-border, #E8EEE9);
+    border-radius: 11px;
+
+    background: var(--story-surface, #FFFFFF);
+    color: var(--story-text, #252238);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.story-mobile-menu-toggle:hover {
+    color: var(--story-accent, #884FBA);
+    background: var(--story-accent-soft, #F4ECFA);
+}
+
+.story-mobile-menu-toggle i {
+    line-height: 1;
+}
+
+/* =========================================================
+   MOBILE LAYOUT
+========================================================= */
+
+@media (max-width: 650px) {
+
+    /* Header layout */
+    .story-header .story-header__inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0;
+    }
+
+    /* Brand stays on the left */
+    .story-header .story-brand {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    /* Existing icon navigation remains intact */
+    .story-header .story-nav {
+        order: 2;
+        margin-left: auto;
+    }
+
+    /* Hamburger stays at the top right */
+    .story-mobile-menu-toggle {
+        display: inline-flex;
+        order: 3;
+        margin-left: 9px;
+        flex-shrink: 0;
+    }
+
+    /* Dynamic navigation is hidden initially */
+    .story-header .story-site-navigation {
+        display: none;
+
+        order: 4;
+
+        flex: 1 0 100%;
+        width: 100%;
+        min-width: 0;
+
+        margin: 0;
+
+        padding: 0;
+
+        max-height: min(65vh, 450px);
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+
+        border-top: 1px solid transparent;
+
+        overscroll-behavior: contain;
+    }
+
+    /* Remove scrollbar completely */
+    .story-header .story-site-navigation::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    /* Open state */
+    .story-header .story-site-navigation.is-mobile-open {
+        display: flex;
+
+        margin-top: 12px;
+        padding: 12px 0 8px;
+
+        border-top-color: var(--story-border, #E8EEE9);
+    }
+
+    /* Main menu becomes vertical */
+    .story-header .story-site-navigation
+    > .ts-site-nav-list {
+        display: flex;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
+        min-width: 0;
+
+        gap: 3px;
+    }
+
+    .story-header .story-site-navigation
+    > .ts-site-nav-list
+    > .ts-site-nav-item {
+        display: block;
+        width: 100%;
+    }
+
+    /* Main menu links */
+    .story-header .story-site-navigation
+    > .ts-site-nav-list
+    > .ts-site-nav-item
+    > .ts-site-nav-link {
+        display: flex;
+
+        justify-content: space-between;
+
+        width: 100%;
+        min-height: 43px;
+
+        padding: 11px 13px;
+
+        font-size: 12px;
+        border-radius: 9px;
+    }
+
+    /* Nested menus are hidden initially */
+    .story-header .story-site-navigation
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        position: static;
+
+        display: none;
+
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+
+        max-height: none;
+
+        margin: 3px 0 7px;
+        padding: 5px 0 5px 13px;
+
+        overflow: visible;
+
+        border: 0;
+        border-left: 2px solid var(--story-accent-soft, #F4ECFA);
+        border-radius: 0;
+
+        background: transparent;
+        box-shadow: none;
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: none;
+    }
+
+    /* Open nested menus */
+    .story-header .story-site-navigation
+    .ts-site-nav-item.is-mobile-open
+    > .ts-site-nav-list {
+        display: block;
+    }
+
+    /* Nested menu links */
+    .story-header .story-site-navigation
+    .ts-site-nav-item
+    > .ts-site-nav-list
+    .ts-site-nav-link {
+        display: flex;
+
+        width: 100%;
+        min-height: 39px;
+
+        justify-content: flex-start;
+
+        padding: 9px 12px;
+
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    /* Nested dropdowns remain in the normal document flow */
+    .story-header .story-site-navigation
+    .ts-site-nav-item
+    > .ts-site-nav-list
+    .ts-site-nav-item
+    > .ts-site-nav-list {
+        position: static;
+
+        margin-left: 8px;
+    }
+
+    /* Hide horizontal navigation overflow */
+    .story-header .story-site-navigation {
+        scrollbar-width: none;
+    }
+
+    /* Hamburger active state */
+    .story-mobile-menu-toggle[aria-expanded="true"] {
+        color: var(--story-accent, #884FBA);
+        background: var(--story-accent-soft, #F4ECFA);
+        border-color: var(--story-accent, #884FBA);
+    }
+}
+
+/* =========================================================
+   MOBILE DARK MODE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    html[data-story-theme="dark"]
+    .story-mobile-menu-toggle {
+        background: var(--story-surface, #1D2421);
+        color: var(--story-muted, #A2B0A8);
+        border-color: var(--story-border, #303B35);
+    }
+
+    html[data-story-theme="dark"]
+    .story-header .story-site-navigation.is-mobile-open {
+        border-top-color: var(--story-border, #303B35);
+    }
+
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .story-mobile-menu-toggle {
+        transition: none;
+    }
+
+}

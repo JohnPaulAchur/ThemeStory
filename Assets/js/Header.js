@@ -11,6 +11,172 @@
 
         header.dataset.headerInitialized = "true";
 
+
+
+/* =====================================================
+   MOBILE DYNAMIC NAVIGATION TOGGLE
+===================================================== */
+
+const mobileMenuToggle = header.querySelector(
+    "[data-site-menu-toggle]"
+);
+
+const mobileSiteNavigation = header.querySelector(
+    "#ts-site-navigation"
+);
+
+if (mobileMenuToggle && mobileSiteNavigation) {
+
+    function closeMobileSiteNavigation() {
+
+        mobileSiteNavigation.classList.remove(
+            "is-mobile-open"
+        );
+
+        mobileMenuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        mobileMenuToggle.setAttribute(
+            "aria-label",
+            "Open website menu"
+        );
+
+        const icon = mobileMenuToggle.querySelector("i");
+
+        if (icon) {
+            icon.classList.remove("bi-x-lg");
+            icon.classList.add("bi-list");
+        }
+
+        // Close all nested dropdowns
+        mobileSiteNavigation
+            .querySelectorAll(".ts-site-nav-item.is-mobile-open")
+            .forEach(item => {
+                item.classList.remove("is-mobile-open");
+            });
+    }
+
+    function openMobileSiteNavigation() {
+
+        mobileSiteNavigation.classList.add(
+            "is-mobile-open"
+        );
+
+        mobileMenuToggle.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+
+        mobileMenuToggle.setAttribute(
+            "aria-label",
+            "Close website menu"
+        );
+
+        const icon = mobileMenuToggle.querySelector("i");
+
+        if (icon) {
+            icon.classList.remove("bi-list");
+            icon.classList.add("bi-x-lg");
+        }
+    }
+
+    mobileMenuToggle.addEventListener("click", function () {
+
+        const isOpen = mobileSiteNavigation.classList.contains(
+            "is-mobile-open"
+        );
+
+        if (isOpen) {
+            closeMobileSiteNavigation();
+        } else {
+            openMobileSiteNavigation();
+        }
+
+    });
+
+    // Expand nested menu items on mobile
+    mobileSiteNavigation.addEventListener("click", function(event) {
+
+        if (window.innerWidth > 650) return;
+
+        const link = event.target.closest(
+            ".ts-site-nav-item.has-children > .ts-site-nav-link"
+        );
+
+        if (!link) return;
+
+        event.preventDefault();
+
+        const item = link.parentElement;
+
+        const isOpen = item.classList.contains(
+            "is-mobile-open"
+        );
+
+        // Close sibling dropdowns
+        const siblings = Array.from(
+            item.parentElement.children
+        );
+
+        siblings.forEach(sibling => {
+            if (sibling !== item) {
+                sibling.classList.remove("is-mobile-open");
+            }
+        });
+
+        item.classList.toggle("is-mobile-open", !isOpen);
+
+    });
+
+    // Close when a normal navigation link is selected
+    mobileSiteNavigation.addEventListener("click", function(event) {
+
+        const link = event.target.closest(
+            ".ts-site-nav-item:not(.has-children) > .ts-site-nav-link"
+        );
+
+        if (!link || window.innerWidth > 650) return;
+
+        closeMobileSiteNavigation();
+
+    });
+
+    // Close on outside click
+    document.addEventListener("click", function(event) {
+
+        if (
+            !header.contains(event.target) &&
+            mobileSiteNavigation.classList.contains("is-mobile-open")
+        ) {
+            closeMobileSiteNavigation();
+        }
+
+    });
+
+    // Close with Escape
+    header.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            closeMobileSiteNavigation();
+            mobileMenuToggle.focus();
+        }
+
+    });
+
+    // Reset mobile menu when returning to desktop
+    window.addEventListener("resize", function() {
+
+        if (window.innerWidth > 650) {
+            closeMobileSiteNavigation();
+        }
+
+    });
+
+}
+
+
         /* =====================================================
            CONFIGURATION
            ===================================================== */
@@ -19,6 +185,489 @@
         const postsEndpoint = header.dataset.postsEndpoint;
         const storiesUrl = header.dataset.storiesUrl;
         const blogDetailsUrl = header.dataset.blogDetailsUrl;
+
+
+
+        /* =====================================================
+   LIFETECH OCMS — ROLE-BASED WEBSITE NAVIGATION
+   ===================================================== */
+
+// const TS_MENU_CONFIG = window.ThemeStoryConfig || {};
+const TS_MENU_CONFIG = window.ThemeStoryConfig || {};
+
+const SITE_BASE = String(
+    TS_MENU_CONFIG.siteBase || ""
+).replace(/\/?$/, "/");
+
+const TS_MENU_API_BASE = String(
+    TS_MENU_CONFIG.backendBaseUrl || ""
+).replace(/\/+$/, "");
+
+const TS_MENU_SITE_HOST = (() => {
+    const configuredHost = String(
+        TS_MENU_CONFIG.siteHostAddress || ""
+    ).trim();
+
+
+
+    try {
+        return new URL(
+            configuredHost || SITE_BASE,
+            window.location.origin
+        ).href.replace(/\/+$/, "");
+    } catch (error) {
+        console.error(
+            "ThemeStory: Invalid site host address:",
+            configuredHost
+        );
+
+        return window.location.origin;
+    }
+})();
+
+const TS_MENU_TOKEN = TS_MENU_CONFIG.tokenName
+    ? localStorage.getItem(TS_MENU_CONFIG.tokenName) || ""
+    : "";
+
+
+/* -----------------------------------------------------
+   LOAD PERMITTED NAVIGATION MENUS
+   ----------------------------------------------------- */
+
+async function loadNavigationMenus(token = "") {
+
+    if (!TS_MENU_API_BASE) {
+        throw new Error(
+            "LifeTech backend API address is missing."
+        );
+    }
+
+    const headers = {
+        Accept: "application/json"
+    };
+
+    if (token) {
+        headers.Authorization = "Bearer " + token;
+    }
+
+    const url = new URL(
+        TS_MENU_API_BASE + "/menus/is-navigation"
+    );
+
+    const response = await fetch(url.href, {
+        method: "GET",
+        headers
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            "Navigation request failed: HTTP " +
+            response.status
+        );
+    }
+
+    const result = await response.json();
+
+    if (Number(result.responseCategory) !== 200) {
+        throw new Error(
+            result.responseResult ||
+            "Unable to load navigation menus."
+        );
+    }
+
+    if (!Array.isArray(result.responseData)) {
+        throw new Error(
+            "Invalid navigation menu response."
+        );
+    }
+
+    return result.responseData;
+}
+
+
+/* -----------------------------------------------------
+   BUILD MENU URLS
+   ----------------------------------------------------- */
+
+function getSiteMenuUrl(item) {
+
+    const route = String(
+        item.routePath || ""
+    ).trim();
+
+    if (!route || route === "#") {
+        return "#";
+    }
+
+    let url;
+
+    try {
+
+        if (Number(item.isExternal) === 1) {
+
+            url = new URL(route);
+
+        } else {
+
+            const base = TS_MENU_SITE_HOST + "/";
+
+            url = new URL(
+                route.replace(/^\/+/, ""),
+                base
+            );
+        }
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            throw new Error(
+                "Unsupported navigation URL protocol."
+            );
+        }
+
+        return url.href;
+
+    } catch (error) {
+
+        console.error(
+            "ThemeStory: Could not build menu URL:",
+            {
+                menuName: item.menuName,
+                routePath: item.routePath,
+                isExternal: item.isExternal,
+                siteHostAddress: TS_MENU_SITE_HOST,
+                error: error
+            }
+        );
+
+        return "#";
+    }
+}
+
+
+/* -----------------------------------------------------
+   RECURSIVE MENU RENDERING
+   ----------------------------------------------------- */
+
+function buildSiteMenuList(items) {
+
+    const list = document.createElement("ul");
+
+    list.className = "ts-site-nav-list";
+
+    items.forEach(function (item) {
+
+        const listItem = document.createElement("li");
+
+        listItem.className = "ts-site-nav-item";
+
+        const link = document.createElement("a");
+
+        link.className = "ts-site-nav-link";
+
+        link.textContent = item.menuName || "";
+
+        link.href = getSiteMenuUrl(item);
+
+        const target = item.target || "self";
+
+        link.target = target === "self"
+            ? "_self"
+            : target;
+
+        if (link.target === "_blank") {
+            link.rel = "noopener noreferrer";
+        }
+
+        listItem.appendChild(link);
+
+        if (
+            Array.isArray(item.children) &&
+            item.children.length
+        ) {
+
+            listItem.classList.add("has-children");
+
+            listItem.appendChild(
+                buildSiteMenuList(item.children)
+            );
+        }
+
+        list.appendChild(listItem);
+    });
+
+    return list;
+}
+
+
+/* -----------------------------------------------------
+   RENDER THE NAVIGATION
+   ----------------------------------------------------- */
+
+function renderSiteNavigation(menus) {
+
+    const nav = header.querySelector(
+        "#ts-site-navigation"
+    );
+
+    if (!nav) return;
+
+    nav.replaceChildren();
+
+    if (!menus.length) {
+
+        nav.hidden = true;
+
+        return;
+    }
+
+    nav.hidden = false;
+
+    nav.appendChild(
+        buildSiteMenuList(menus)
+    );
+}
+
+
+/* =====================================================
+   FLOATING NAVIGATION DROPDOWNS
+   ===================================================== */
+
+function initialiseFloatingSiteDropdowns() {
+
+    const nav = header.querySelector(
+        "#ts-site-navigation"
+    );
+
+    if (!nav) return;
+
+    let activeDropdown = null;
+    let closeTimer = null;
+
+
+    function closeFloatingDropdown() {
+
+        if (!activeDropdown) return;
+
+        const state = activeDropdown;
+        const dropdown = state.dropdown;
+
+        dropdown.classList.remove(
+            "ts-floating-dropdown"
+        );
+
+        dropdown.style.removeProperty("position");
+        dropdown.style.removeProperty("top");
+        dropdown.style.removeProperty("left");
+        dropdown.style.removeProperty("right");
+        dropdown.style.removeProperty("z-index");
+        dropdown.style.removeProperty("margin-top");
+
+        if (
+            state.placeholder &&
+            state.placeholder.parentNode
+        ) {
+
+            state.placeholder.parentNode.insertBefore(
+                dropdown,
+                state.placeholder
+            );
+
+            state.placeholder.remove();
+        }
+
+        activeDropdown = null;
+    }
+
+
+    function openFloatingDropdown(
+        item,
+        dropdown,
+        link
+    ) {
+
+        clearTimeout(closeTimer);
+
+        if (
+            activeDropdown &&
+            activeDropdown.dropdown !== dropdown
+        ) {
+            closeFloatingDropdown();
+        }
+
+        const rect = link.getBoundingClientRect();
+
+        const isDesktop = window.innerWidth > 1000;
+
+        let placeholder = null;
+
+        if (isDesktop) {
+
+            if (
+                !activeDropdown ||
+                activeDropdown.dropdown !== dropdown
+            ) {
+
+                placeholder = document.createComment(
+                    "dropdown"
+                );
+
+                dropdown.parentNode.insertBefore(
+                    placeholder,
+                    dropdown
+                );
+
+                document.body.appendChild(dropdown);
+
+            } else {
+
+                placeholder =
+                    activeDropdown.placeholder;
+            }
+
+            dropdown.classList.add(
+                "ts-floating-dropdown"
+            );
+        }
+
+        dropdown.style.position = "fixed";
+        dropdown.style.top = rect.bottom + "px";
+        dropdown.style.left = rect.left + "px";
+        dropdown.style.right = "auto";
+        dropdown.style.marginTop = "0";
+        dropdown.style.zIndex = "999999";
+
+        activeDropdown = {
+            item: item,
+            dropdown: dropdown,
+            placeholder: placeholder
+        };
+    }
+
+
+    function scheduleClose() {
+
+        clearTimeout(closeTimer);
+
+        closeTimer = setTimeout(function () {
+
+            if (
+                activeDropdown &&
+                !activeDropdown.dropdown.matches(":hover") &&
+                !activeDropdown.item.matches(":hover")
+            ) {
+                closeFloatingDropdown();
+            }
+
+        }, 180);
+    }
+
+
+    nav.querySelectorAll(
+        ".ts-site-nav-item.has-children"
+    ).forEach(function (item) {
+
+        const link = item.querySelector(
+            ":scope > .ts-site-nav-link"
+        );
+
+        const dropdown = item.querySelector(
+            ":scope > .ts-site-nav-list"
+        );
+
+        if (!link || !dropdown) return;
+
+        if (
+            item.dataset.floatingDropdownReady === "true"
+        ) {
+            return;
+        }
+
+        item.dataset.floatingDropdownReady = "true";
+
+        item.addEventListener("mouseenter", function () {
+
+            openFloatingDropdown(
+                item,
+                dropdown,
+                link
+            );
+
+        });
+
+        item.addEventListener(
+            "mouseleave",
+            scheduleClose
+        );
+
+        dropdown.addEventListener(
+            "mouseenter",
+            function () {
+                clearTimeout(closeTimer);
+            }
+        );
+
+        dropdown.addEventListener(
+            "mouseleave",
+            scheduleClose
+        );
+
+    });
+
+
+    window.addEventListener(
+        "scroll",
+        closeFloatingDropdown,
+        true
+    );
+
+    window.addEventListener(
+        "resize",
+        function () {
+
+            clearTimeout(closeTimer);
+
+            closeFloatingDropdown();
+
+        }
+    );
+}
+
+
+/* -----------------------------------------------------
+   INITIALIZE SYSTEM NAVIGATION
+   ----------------------------------------------------- */
+
+async function initialiseSiteNavigation() {
+
+    const nav = header.querySelector(
+        "#ts-site-navigation"
+    );
+
+    if (!nav) return;
+
+    try {
+
+        const menus = await loadNavigationMenus(
+            TS_MENU_TOKEN
+        );
+
+        renderSiteNavigation(menus);
+
+        initialiseFloatingSiteDropdowns();
+
+    } catch (error) {
+
+        console.error(
+            "ThemeStory website navigation error:",
+            error
+        );
+
+        nav.replaceChildren();
+
+        nav.hidden = true;
+    }
+}
+
+initialiseSiteNavigation();
 
         
 

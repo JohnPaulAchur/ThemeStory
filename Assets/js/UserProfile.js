@@ -11,6 +11,33 @@
 
   const API_BASE =
     config.siteBase.replace(/\/+$/, "") + "/";
+    // --------------------------------------------------
+// IMAGE URL HANDLING
+// --------------------------------------------------
+
+function resolveImageUrl(imagePath) {
+  if (!imagePath) return "";
+
+  const image = String(imagePath).trim();
+
+  if (!image) return "";
+
+  // Keep absolute URLs unchanged
+  if (/^(https?:\/\/|data:|blob:)/i.test(image)) {
+    return image;
+  }
+
+  // Handle protocol-relative URLs
+  if (image.startsWith("//")) {
+    return window.location.protocol + image;
+  }
+
+  // Resolve relative paths against ThemeStory siteBase
+  return new URL(
+    image.replace(/^\/+/, ""),
+    API_BASE
+  ).href;
+}
 
   const PROFILE_URL = API_BASE + "blogs/user/";
   const UPDATE_URL = API_BASE + "blogs/user/update";
@@ -203,8 +230,17 @@
     setValue("#ts-profile-linkedin", user.linkedin);
 
     // Update avatar only when the API provides one.
+    // if (user.avatar) {
+    //   $("#ts-profile-avatar").attr("src", user.avatar);
+    // }
+
+    // Update avatar using the resolved backend image URL.
     if (user.avatar) {
-      $("#ts-profile-avatar").attr("src", user.avatar);
+      const avatarUrl = resolveImageUrl(user.avatar);
+
+      $("#ts-profile-avatar").attr("src", avatarUrl);
+
+      console.log("Profile avatar URL:", avatarUrl);
     }
 
     $status.text("Profile loaded");
@@ -234,8 +270,9 @@
     try {
       const result = await request(
         PROFILE_URL +
-        encodeURIComponent(userId) +
-        "/record"
+        // encodeURIComponent(userId) +
+        "record"
+        // "/record"
       );
 
       /*
